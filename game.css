@@ -10,3 +10,36 @@ footer{max-width:1000px;margin:auto;display:flex;justify-content:space-between;g
 
 .requirements{max-width:72ch;color:var(--muted);font-size:14px;margin:0 0 20px}
 @media(min-width:601px) and (max-width:800px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Pass 3 */
+.requirements.after-actions{margin:-12px 0 24px}
+
+
+/* First-pass game page additions */
+.game{--accent:#8db3f2}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.03em;padding:4px 11px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:color-mix(in srgb,var(--accent) 70%,#ffffff);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.spill.soon{border-style:dashed;color:#d8c98a;border-color:rgba(216,201,138,.5);background:rgba(8,14,28,.35)}
+.spill.muted{color:var(--muted);border-color:#b3c7e655;background:transparent}
+.intro{margin-top:0}
+.features{max-width:68ch;margin:0 0 22px;padding:0;list-style:none;color:#c3d4ee;font-size:16px;line-height:1.55}
+.features li{position:relative;padding:3px 0 3px 20px}
+.features li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--accent);opacity:.85}
+.actions{flex-wrap:wrap;align-items:center}
+.secondary{display:inline-flex;align-items:center;justify-content:center;min-width:120px;padding:10px 20px;border:1px solid #b7d0f966;border-radius:7px;color:var(--text);font-weight:650;text-decoration:none;background:rgba(23,41,74,.55)}
+.secondary:hover{background:#1f3760;border-color:#8db3f2}
+.hero{border-color:color-mix(in srgb,var(--accent) 45%,var(--edge))}
+.shots{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shots a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--edge);background:var(--card);transition:border-color .15s}
+.shots a:hover{border-color:var(--accent)}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shots.single{grid-template-columns:minmax(0,1fr);max-width:720px}
+/* Pass 2 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logohead{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--edge));margin:0 0 20px;background:var(--card)}
+.game .intro{margin-top:0}
+.shots.trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots.trio a:first-child{grid-column:1/-1}
+.actions .btn-disabled{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border:1px solid #b3c7e633;border-radius:7px;color:#aab6c9;font-weight:650;background:#3a465c;opacity:.6;filter:grayscale(1);cursor:default;user-select:none}
+@media(max-width:600px){.logohead{border-radius:8px;margin-bottom:16px}}
+.related h2{border-left:3px solid transparent}
+@media(max-width:600px){.shots{grid-template-columns:1fr;gap:10px}.features{font-size:15px}}

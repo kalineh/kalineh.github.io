@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kalin.games</title>
-<meta name="description" content="Games by Kalin: Ashigaru Tactics, Dragonwake, Solspire, Azemar Online and ForeverBW.">
+<meta name="description" content="Personal games by Kalin: Ashigaru Tactics, Dragonwake, Solspire, Super Galaxy Defenders, Azemar Online and ForeverBW.">
 <meta name="theme-color" content="#0b1628">
 <link rel="canonical" href="https://kalin.games/">
 <link rel="alternate" hreflang="en" href="https://kalin.games/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kalin.games/">
 <meta property="og:title" content="kalin.games">
-<meta property="og:description" content="Games by Kalin: Ashigaru Tactics, Dragonwake, Solspire, Azemar Online and ForeverBW.">
+<meta property="og:description" content="Personal games by Kalin: Ashigaru Tactics, Dragonwake, Solspire, Super Galaxy Defenders, Azemar Online and ForeverBW.">
 <meta property="og:image" content="https://kalin.games/img/ashigaru.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="400">
@@ -143,6 +143,42 @@
     h2 { font-size: 1.65rem; }
   }
   .game-page{text-decoration:none}.game-page::after{content:"";position:absolute;inset:0;z-index:1}.game-page:focus-visible{outline:none}.game-page:focus-visible::after{outline:2px solid #a9c8f5;outline-offset:-3px}.capsule .links a{position:relative;z-index:2}.capsule .links .disabled{pointer-events:auto}
+
+  .section-title { margin: 10px 4px -4px; font: 600 .86rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #9fb6da; }
+  .section-title.spaced { margin-top: 30px; }
+  .pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: .84rem; font-weight: 600; letter-spacing: .02em; color: #d8c98a; border: 1px dashed rgba(216, 201, 138, .5); background: rgba(8, 14, 28, .45); text-shadow: var(--text-shadow); }
+  .tag.new { color: #ffe28a; border-color: rgba(255, 226, 138, .45); }
+  .capsule.teaser { min-height: 0; border-style: dashed; border-color: #2c4468; background: #12203a; box-shadow: none; cursor: default; }
+  .capsule.teaser img { opacity: 1; filter: saturate(.9); }
+  .capsule.teaser::after { background: linear-gradient(90deg, rgba(14,26,48,.72) 0%, rgba(14,26,48,.42) 40%, rgba(14,26,48,.22) 100%); }
+  .teaser .qmark { flex: none; margin-left: 34px; font: 700 4.2rem/1 var(--serif); color: #7f9cc9; opacity: .7; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .capsule.teaser .body { max-width: none; padding: 22px 28px; }
+  .teaser h2 { font-size: 1.45rem; color: #b9cbe8; font-weight: 600; }
+  .capsule.funk { display: block; min-height: 0; padding: 12px; background: #101c31; text-decoration: none; transition: border-color .15s; }
+  .capsule.funk:hover { border-color: #6f93cc; }
+  .capsule.funk img { position: static; z-index: auto; display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 8px; -webkit-mask-image: none; mask-image: none; }
+  .capsule.funk::after { display: none; }
+  .ext-pill { position: absolute; right: 24px; bottom: 24px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-size: .86rem; font-weight: 600; color: #eaf2ff; background: rgba(8, 14, 28, .78); border: 1px solid rgba(169, 200, 245, .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .capsule.funk:focus-visible { outline: 2px solid #a9c8f5; outline-offset: 3px; }
+  @media (max-width: 640px) {
+    .capsule.teaser { flex-direction: row; align-items: center; min-height: 104px; }
+    .capsule.teaser img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+    .capsule.teaser::after { display: block; }
+    .teaser .qmark { margin-left: 20px; font-size: 3rem; position: relative; z-index: 1; }
+    .capsule.teaser .body { margin-top: 0; padding: 18px 16px; position: relative; z-index: 1; }
+    .teaser h2 { font-size: 1.2rem; }
+    .capsule.funk img { aspect-ratio: 3 / 1; }
+    .ext-pill { right: 20px; bottom: 20px; font-size: .8rem; }
+  }
+
+  /* Pass 2: every Personal Projects capsule is exactly the same height on desktop */
+  @media (min-width: 641px) {
+    main > .capsule { height: 220px; min-height: 220px; box-sizing: border-box; }
+    main > .capsule .body { padding-top: 20px; padding-bottom: 20px; }
+    main > .capsule h2 { font-size: 1.85rem; }
+    main > .capsule.teaser .body { padding: 20px 28px; }
+  }
+  .links .btn.disabled { min-width: 0; }
 </style>
 </head>
 <body>
@@ -160,46 +196,54 @@
 </header>
 
 <main>
-  <!-- To show an Android button, put the Play Store URL in data-android. Empty = no button. -->
-  <article class="capsule" data-android="">
-    <img src="img/ashigaru.jpg" width="1200" height="400" alt="Ashigaru Tactics: samurai and bandits clash on a grassy hex battlefield" decoding="async" fetchpriority="high">
+  <h2 class="section-title">Personal Projects</h2>
+
+  <article class="capsule">
+    <img src="/img/ashigaru.jpg" width="1200" height="400" alt="Ashigaru Tactics: samurai and bandits clash on a grassy hex battlefield" decoding="async" fetchpriority="high">
     <div class="body">
       <h2><a class="game-page" href="/ashigaru/">Ashigaru Tactics</a></h2>
       <p>Run a Sengoku-era mercenary company in deep hex tactics. Think Battle Brothers with the best mods built in.</p>
-      <div class="links"><a class="btn" href="https://store.steampowered.com/app/3038710/">Steam</a><a class="btn disabled" aria-disabled="true">Android</a></div>
+      <div class="links"><a class="btn" href="https://store.steampowered.com/app/3038710/">Steam</a><a class="btn" href="https://store.steampowered.com/app/3549780/">Demo</a><span class="btn disabled" aria-disabled="true">Android (Coming soon)</span></div>
     </div>
   </article>
 
-  <article class="capsule" data-android="">
-    <img src="img/dragonwake.jpg" width="1200" height="400" alt="Dragonwake: the ASCII world map and the sprite-graphics village, split diagonally" loading="lazy" decoding="async">
+  <article class="capsule">
+    <img src="/img/dragonwake.jpg" width="1200" height="400" alt="Dragonwake: the ASCII world map and the sprite-graphics village, split diagonally" loading="lazy" decoding="async">
     <div class="body">
       <h2><a class="game-page" href="/dragonwake/">Dragonwake</a></h2>
       <p>An old-school D&amp;D-inspired roguelike of spells, quests and deadly dungeons. Play with sprite graphics or classic ASCII.</p>
-      <div class="links"><a class="btn" href="https://store.steampowered.com/app/4607490/">Steam</a><a class="btn disabled" aria-disabled="true">Android</a></div>
-    </div>
-  </article>
-
-  <article class="capsule" data-android="">
-    <span class="tag">In development</span>
-    <img src="img/solspire.jpg" width="1200" height="400" alt="Solspire: a voxel forest cut by winding rivers" loading="lazy" decoding="async">
-    <div class="body">
-      <h2><a class="game-page" href="/solspire/">Solspire</a></h2>
-      <p>A voxel adventure to reach the distant Solspire. Make the long journey alone or with friends.</p>
-      <div class="links"><a class="btn" href="https://store.steampowered.com/app/5024320/">Steam</a></div>
+      <div class="links"><a class="btn" href="https://store.steampowered.com/app/4607490/">Steam</a><a class="btn" href="https://store.steampowered.com/app/4607770/">Demo</a><span class="btn disabled" aria-disabled="true">Android (Coming soon)</span></div>
     </div>
   </article>
 
   <article class="capsule">
     <span class="tag">In development</span>
-    <img src="img/mmoa.jpg" width="1200" height="400" alt="Azemar Online: giant trees over a grassy meadow" loading="lazy" decoding="async">
+    <img src="/img/solspire.jpg" width="1200" height="400" alt="Solspire: a voxel forest cut by winding rivers" loading="lazy" decoding="async">
     <div class="body">
-      <h2><a class="game-page" href="/azemar/">Azemar Online</a></h2>
-      <p>A classic old-school MMO for browser and PC. No account needed.</p>
-      <div class="links"><a class="btn" href="/mmo/">Play now</a></div>
+      <h2><a class="game-page" href="/solspire/">Solspire</a></h2>
+      <p>A voxel adventure to reach the distant Solspire. Make the long journey alone or with friends.</p>
+      <div class="links"><a class="btn" href="https://store.steampowered.com/app/5024320/">Steam</a><a class="btn" href="https://store.steampowered.com/app/5024490/">Demo</a></div>
     </div>
   </article>
 
+  <article class="capsule">
+    <img src="/img/supergalaxydefenders.jpg" width="1200" height="400" alt="Super Galaxy Defenders: a yellow starfighter flying through space" loading="lazy" decoding="async">
+    <div class="body">
+      <h2><a class="game-page" href="/supergalaxydefenders/">Super Galaxy Defenders</a></h2>
+      <p>A two-player arcade shoot 'em up inspired by the 90s PC classics. Fly solo or bring a friend in local co-op.</p>
+      <div class="links"><a class="btn" href="https://store.steampowered.com/app/5664310/">Steam</a></div>
+    </div>
+  </article>
 
+  <article class="capsule">
+    <span class="tag">In development</span>
+    <img src="/img/mmoa.jpg" width="1200" height="400" alt="Azemar Online: the title screen, a road through giant trees leading to a small castle" loading="lazy" decoding="async">
+    <div class="body">
+      <h2><a class="game-page" href="/azemar/">Azemar Online</a></h2>
+      <p>An old-school MMO for browser and PC. No account needed.</p>
+      <div class="links"><a class="btn" href="https://azemar.kalin.games/">Play now</a></div>
+    </div>
+  </article>
 
   <article class="capsule">
     <span class="tag">In development</span>
@@ -211,7 +255,39 @@
     </div>
   </article>
 
+  <article class="capsule teaser" aria-label="Unannounced adventure game">
+    <img src="/img/teaser-adventure.jpg" width="600" height="200" alt="" loading="lazy" decoding="async">
+    <div class="qmark" aria-hidden="true">?</div>
+    <div class="body"><h2>Unannounced adventure game</h2></div>
+  </article>
+
+  <article class="capsule teaser" aria-label="Unannounced RPG">
+    <img src="/img/teaser-rpg.jpg" width="600" height="200" alt="" loading="lazy" decoding="async">
+    <div class="qmark" aria-hidden="true">?</div>
+    <div class="body"><h2>Unannounced RPG</h2></div>
+  </article>
+
+  <article class="capsule teaser" aria-label="Unannounced pirate game">
+    <img src="/img/teaser-pirate.jpg" width="600" height="200" alt="" loading="lazy" decoding="async">
+    <div class="qmark" aria-hidden="true">?</div>
+    <div class="body"><h2>Unannounced pirate game</h2></div>
+  </article>
+
+  <article class="capsule teaser" aria-label="Unannounced retro RPG">
+    <img src="/img/teaser-retro-rpg.jpg" width="600" height="200" alt="" loading="lazy" decoding="async">
+    <div class="qmark" aria-hidden="true">?</div>
+    <div class="body"><h2>Unannounced retro RPG</h2></div>
+  </article>
+
+  <h2 class="section-title spaced">Professional Projects</h2>
+
+  <a class="capsule funk" href="https://www.funktroniclabs.com/" target="_blank" rel="noopener" aria-label="Funktronic Labs website (opens in a new tab)">
+    <img src="/img/funktronic-labs.jpg" width="1200" height="400" alt="funktroniclabs.com" decoding="async">
+    <span class="ext-pill">funktroniclabs.com <span aria-hidden="true">↗</span></span>
+  </a>
+
 </main>
+
 
 <script>
   // Add an Android button to any capsule whose data-android has a URL.
