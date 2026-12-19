@@ -147,6 +147,7 @@
   }
   .game-page{text-decoration:none}.game-page::after{content:"";position:absolute;inset:0;z-index:1}.game-page:focus-visible{outline:none}.game-page:focus-visible::after{outline:2px solid #a9c8f5;outline-offset:-3px}.capsule .links a{position:relative;z-index:2}.capsule .links .disabled{pointer-events:auto}
 
+/* KALIN-HOME-CSS-START */
   .section-title { margin: 10px 4px -4px; font: 600 .86rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #9fb6da; }
   .section-title.spaced { margin-top: 30px; }
   .pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: .84rem; font-weight: 600; letter-spacing: .02em; color: #d8c98a; border: 1px dashed rgba(216, 201, 138, .5); background: rgba(8, 14, 28, .45); text-shadow: var(--text-shadow); }
@@ -182,8 +183,17 @@
     main > .capsule.teaser .body { padding: 20px 28px; }
   }
   .links .btn.disabled { min-width: 0; }
+  /* Pass 4: capsule text top-left, equal top and left inset */
+  @media (min-width: 641px) {
+    main > .capsule { align-items: flex-start; justify-content: flex-start; }
+    main > .capsule .body { padding: 22px 24px 20px 22px; }
+    main > .capsule.teaser { align-items: flex-start; }
+    main > .capsule.teaser .qmark { margin: 14px 0 0 22px; font-size: 3.2rem; }
+    main > .capsule.teaser .body { padding: 22px 24px 20px 16px; }
+  }
+/* KALIN-HOME-CSS-END */
 </style>
-</head>
+<!-- kalin-home-built --></head>
 <body>
 <header class="kalin-header">
   <a class="kalin-brand" href="https://kalin.games/">kalin.games</a>
@@ -206,7 +216,7 @@
     <div class="body">
       <h2><a class="game-page" href="/ja/ashigaru/">Ashigaru Tactics</a></h2>
       <p>戦国時代の傭兵団を率いる、骨太なヘックス戦術SLG。Battle Brothersに人気MODを詰め込んだような遊びごたえです。</p>
-      <div class="links"><a class="btn" href="https://store.steampowered.com/app/3038710/?l=japanese">Steam</a><a class="btn" href="https://store.steampowered.com/app/3549780/?l=japanese">デモ</a><span class="btn disabled" aria-disabled="true">Android（近日公開）</span></div>
+      <div class="links"><a class="btn" href="https://store.steampowered.com/app/3038710/?l=japanese">Steam</a><a class="btn" href="https://store.steampowered.com/app/3549780/?l=japanese">デモ</a><span class="btn disabled" aria-disabled="true">Android</span></div>
     </div>
   </article>
 
@@ -215,7 +225,7 @@
     <div class="body">
       <h2><a class="game-page" href="/ja/dragonwake/">Dragonwake</a></h2>
       <p>古き良きD&amp;D風のローグライク。呪文とクエスト、危険なダンジョンを、ドット絵でもクラシックなASCII表示でも楽しめます。</p>
-      <div class="links"><a class="btn" href="https://store.steampowered.com/app/4607490/?l=japanese">Steam</a><a class="btn" href="https://store.steampowered.com/app/4607770/?l=japanese">デモ</a><span class="btn disabled" aria-disabled="true">Android（近日公開）</span></div>
+      <div class="links"><a class="btn" href="https://store.steampowered.com/app/4607490/?l=japanese">Steam</a><a class="btn" href="https://store.steampowered.com/app/4607770/?l=japanese">デモ</a><span class="btn disabled" aria-disabled="true">Android</span></div>
     </div>
   </article>
 
@@ -290,6 +300,8 @@
   </a>
 
 </main>
+
+
 
 
 <script>
