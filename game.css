@@ -49,3 +49,6 @@ footer{max-width:1000px;margin:auto;display:flex;justify-content:space-between;g
 .game .intro { max-width: none; }
 .game .features { max-width: none; }
 @media (max-width: 600px) { .game .intro, .game .features, .game .actions, .game .requirements { margin-left: 12px; margin-right: 12px; } }
+
+/* RelicBox footnote */
+.footnote{max-width:1000px;margin:28px auto 0;padding:0 28px;text-align:center;font-size:11.5px;line-height:1.5;color:#6f819e}
